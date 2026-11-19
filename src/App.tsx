@@ -110,10 +110,9 @@ function HomePage() {
           I'm a Computer Science and Mathematics double major at Georgia Tech.
         </p>
         <p>
-          Currently, I'm contributing to <L to="https://github.com/NVIDIA/flashdreams">NVIDIA FlashDreams</L> to help solve
-          inference bottlenecks in world models, researching the mechanistic interpretability of World Action Models at{" "}
-          <L to="https://www.eleuther.ai/">EleutherAI</L>, working on LLM inference research at{" "}
-          <L to="https://sail.cc.gatech.edu/">Georgia Tech SAIL</L>, and building a humanoid robot from my dorm room.
+          Currently, I'm working on agentic robotics at the <L to="https://www.pair.toronto.edu/">PAIR Lab</L>, advised by Professor Garg, researching the
+          mechanistic interpretability of World Action Models at <L to="https://www.eleuther.ai/">EleutherAI</L>, and
+          building a humanoid from my dorm room.
         </p>
         <p>
           My interests lie in combining high-level agentic control with low-level robot policies to quickly deploy
@@ -122,6 +121,14 @@ function HomePage() {
         </p>
         <p>Previously, I:</p>
         <ul>
+          <li>
+            Worked on LLM inference research at <L to="https://sail.cc.gatech.edu/">SAIL</L>, advised by
+            Professor Tumanov.
+          </li>
+          <li>
+            Merged 2,600 lines of code into <L to="https://github.com/NVIDIA/flashdreams">NVIDIA FlashDreams</L>, helping
+            solve inference bottlenecks in VLAs and WAMs.
+          </li>
           <li>
             Worked as a Forward Deployed Engineer at <L to="https://wayco.ai/">Wayco AI</L> (YC W26), building voice AI
             agents.
