@@ -110,7 +110,7 @@ function HomePage() {
           I'm a Computer Science and Mathematics double major at Georgia Tech.
         </p>
         <p>
-          Currently, I'm working on agentic robotics at the <L to="https://www.pair.toronto.edu/">PAIR Lab</L>, advised by Professor Garg, researching the
+          Currently, I'm working on agentic robotics at the <L to="https://www.pair.toronto.edu/">PAIR Lab</L>, advised by Animesh Garg, researching the
           mechanistic interpretability of World Action Models at <L to="https://www.eleuther.ai/">EleutherAI</L>, and
           building a humanoid from my dorm room.
         </p>
@@ -123,7 +123,7 @@ function HomePage() {
         <ul>
           <li>
             Worked on LLM inference research at <L to="https://sail.cc.gatech.edu/">SAIL</L>, advised by
-            Professor Tumanov.
+            Alexey Tumanov.
           </li>
           <li>
             Merged 2,600 lines of code into <L to="https://github.com/NVIDIA/flashdreams">NVIDIA FlashDreams</L>, helping
