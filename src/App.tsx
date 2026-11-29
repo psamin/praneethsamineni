@@ -71,10 +71,6 @@ export default function App() {
             <p>What I cannot create, <br />I do not understand.&rdquo;</p>
             <cite>Richard Feynman</cite>
           </blockquote>
-          <blockquote className="quote">
-            <p>What I cannot create, <br />I do not understand.&rdquo;</p>
-            <cite>Richard Feynman</cite>
-          </blockquote>
         </div>
       </main>
 
