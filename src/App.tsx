@@ -68,12 +68,12 @@ export default function App() {
         <div className="wrap" id="top">
           <page.Component />
           <blockquote className="quote">
-            <p>If you believe in robotics, <br />robotics will believe in you.&rdquo;</p>
-            <cite>Jim Fan</cite>
+            <p>What I cannot create, <br />I do not understand.&rdquo;</p>
+            <cite>Richard Feynman</cite>
           </blockquote>
           <blockquote className="quote">
-            <p>If you believe in deep learning, <br />deep learning will believe in you.&rdquo;</p>
-            <cite>Ilya Sutskever</cite>
+            <p>What I cannot create, <br />I do not understand.&rdquo;</p>
+            <cite>Richard Feynman</cite>
           </blockquote>
         </div>
       </main>
