@@ -111,7 +111,7 @@ function HomePage() {
           building a humanoid from my dorm room.
         </p>
         <p>
-          My interests lie in combining high-level agentic control with low-level robot policies to quickly deploy
+          My interests lie in combining low-level RL policies with high-level agentic control to quickly deploy
           robots. I also post about what I'm learning every day on{" "}
           <L to="https://x.com/praneethsamine">X</L>!
         </p>
