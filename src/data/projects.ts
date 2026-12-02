@@ -152,7 +152,7 @@ export const projects: Project[] = [
   {
     slug: "robot-policy",
     title: "Tiny robot policy (this site)",
-    summary: "The ball-pushing robot on the home page: a 4.7k-parameter MLP trained by imitation, running in your browser.",
+    summary: "The ball-pushing robot at the top of this page: a 4.7k-parameter MLP trained by imitation, running in your browser.",
     details:
       "A 2D contact simulator written twice, in Python and TypeScript, and checked to agree within 1e-9. A scripted geometric expert generates the demonstrations. A tiny MLP is trained with behaviour cloning plus DART and DAgger, with no RL. The forward pass is hand-written TypeScript, so there's no ML runtime.",
     when: "Oct 2026",

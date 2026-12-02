@@ -138,20 +138,6 @@ function HomePage() {
           </li>
         </ul>
       </section>
-
-      <section id="demo" className="sec sec-plain demo-below">
-        <div className="sec-body">
-          <p className="demo-title">This is a robot policy, live in your browser!</p>
-          <BallPushDemo />
-          <p className="demo-link">
-            <a href={href("/policy")} onClick={navigate}>
-              {thisPolicy.caption.lead}
-              <span className="demo-policy">{thisPolicy.caption.highlight}</span>
-              {thisPolicy.caption.rest} · see how it works <span className="arrow" aria-hidden="true">→</span>
-            </a>
-          </p>
-        </div>
-      </section>
     </>
   );
 }
@@ -164,6 +150,17 @@ function ProjectsPage() {
       <section className="projects-page">
         <h1 className="page-title">Projects</h1>
         <div className="features">
+          <section id="demo" className="demo-feature">
+            <p className="demo-title">This is a robot policy, live in your browser!</p>
+            <BallPushDemo />
+            <p className="demo-link">
+              <a href={href("/policy")} onClick={navigate}>
+                {thisPolicy.caption.lead}
+                <span className="demo-policy">{thisPolicy.caption.highlight}</span>
+                {thisPolicy.caption.rest} · see how it works <span className="arrow" aria-hidden="true">→</span>
+              </a>
+            </p>
+          </section>
           {featured.map((p) => (
             <FeaturedProject key={p.slug} p={p} />
           ))}
@@ -196,7 +193,7 @@ function PolicyPage() {
   return (
     <PolicyExplainer
       back={
-        <a className="back-link" href={href("/")} onClick={navigate}>← Back</a>
+        <a className="back-link" href={href("/projects")} onClick={navigate}>← Back</a>
       }
     />
   );

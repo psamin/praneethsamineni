@@ -3,7 +3,7 @@
 My personal site. It's built with TypeScript and Vite, with React-style
 components rendered by Preact (smaller), and hosted on GitHub Pages.
 
-The home page runs a **tiny learned robot policy** live in the browser: a
+The projects page runs a **tiny learned robot policy** live in the browser: a
 6 → 32 → 32 → 2 MLP (1,346 parameters, 5.3 KB) that dribbles a ball to a goal.
 It was trained by imitating a scripted expert (behaviour cloning with DART and
 DAgger, no RL). There's no ML runtime and no server; the forward pass is

@@ -294,13 +294,6 @@ main {
   min-width: 0;
 }
 
-/* a section with no heading: no rule above it either */
-.sec-plain {
-  padding-top: 0;
-  border-top: 0;
-  margin-top: 48px;
-}
-
 .page-title {
   font-family: var(--display);
   font-size: clamp(3rem, 9vw, 5.2rem);
@@ -427,9 +420,10 @@ main {
   line-height: 1.2;
 }
 
-/* the game sits a scroll below the intro */
-.demo-below {
-  margin-top: 96px;
+/* the game opens the projects list, under the same rule as each project */
+.demo-feature {
+  padding: 30px 0;
+  border-top: 1px solid var(--rule);
 }
 
 /* --------------------------------------------------------------- the arcade cabinet
