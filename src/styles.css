@@ -955,7 +955,8 @@ a:hover .arrow {
 
 .quote {
   position: relative;
-  margin: 72px 0 0;
+  width: fit-content;
+  margin: 72px auto 0;
   padding-left: 56px;
 }
 
