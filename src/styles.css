@@ -611,42 +611,12 @@ a:hover .arrow {
   background: var(--rule);
 }
 
-.feature-image video {
-  pointer-events: none; /* a tap never opens the system video player */
-}
-
-.feature-image img,
-.feature-image video {
+.feature-image img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-}
-
-.inline-video {
-  position: relative;
-}
-
-/* shown when autoplay is refused or reduced motion is on */
-.video-play {
-  position: absolute;
-  inset: 0;
-  width: 56px;
-  height: 56px;
-  margin: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgb(0 0 0 / 55%);
-  color: #fff;
-  cursor: pointer;
-}
-
-.video-play svg {
-  width: 26px;
-  height: 26px;
-  fill: currentColor;
 }
 
 .feature-image img + img {

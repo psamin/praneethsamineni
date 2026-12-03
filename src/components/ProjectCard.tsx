@@ -1,6 +1,5 @@
 import { lazy, Suspense, useId, useState } from "react";
 import type { Project } from "../data/projects";
-import InlineVideo from "./InlineVideo";
 
 const ShakespeareSampler = lazy(() => import("./ShakespeareSampler"));
 
@@ -49,8 +48,6 @@ export function FeaturedProject({ p }: { p: Project }) {
                 <path d="M27 15v18l16-9z" />
               </svg>
             </a>
-          ) : p.image.video ? (
-            <InlineVideo src={p.image.video} poster={p.image.src} label={p.image.alt} />
           ) : (
             <img src={p.image.src} alt={p.image.alt} loading="lazy" decoding="async" />
           )}

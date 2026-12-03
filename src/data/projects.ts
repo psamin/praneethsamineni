@@ -16,8 +16,7 @@ export type Project = {
   repo: string | null;
   links?: { label: string; href: string }[];
   /** href: make the image a link (e.g. to a demo video) */
-  /** video: a muted looping clip that replaces the still (src is its poster) */
-  image?: { src: string; alt: string; href?: string; video?: string };
+  image?: { src: string; alt: string; href?: string };
   /** further photos, stacked under the main image */
   moreImages?: { src: string; alt: string }[];
   status?: string;
@@ -47,7 +46,7 @@ export const projects: Project[] = [
     when: "Nov 2026",
     repo: "https://github.com/psamin/roboticsexp/tree/main/so101-bounce",
     links: [{ label: "X post", href: "https://x.com/praneethsamine/status/2117447732176830940" }],
-    image: { src: img("pingpong-poster.jpg"), video: img("pingpong.mp4"), alt: "An SO-101 robot arm holding a table tennis paddle while a hand drops a ping pong ball above it" },
+    image: { src: img("pingpong.webp"), alt: "An SO-101 robot arm holding a table tennis paddle while a hand drops a ping pong ball above it" },
   },
   {
     slug: "pam",
@@ -63,7 +62,7 @@ export const projects: Project[] = [
     ],
     when: "Sep 2026 · HackMIT",
     repo: gh("hackmit"),
-    image: { src: img("pam-poster.webp"), video: img("pam.mp4"), alt: "Pam's robot arm on a table next to Praneeth, who is holding a phone" },
+    image: { src: img("pam.webp"), alt: "Pam's robot arm on a table next to Praneeth, who is holding a phone" },
   },
   {
     slug: "colony",
