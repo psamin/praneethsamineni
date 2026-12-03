@@ -103,7 +103,7 @@ function HomePage() {
 
       <section className="bio">
         <p>
-          I'm a Computer Science and Mathematics double major at Georgia Tech.
+          I'm a first-year Computer Science and Mathematics double major at Georgia Tech.
         </p>
         <p>
           Currently, I'm working on agentic robotics at the <L to="https://www.pair.toronto.edu/">PAIR Lab</L>, advised by Animesh Garg, researching the
