@@ -112,8 +112,7 @@ function HomePage() {
         </p>
         <p>
           My interests lie in combining low-level RL policies with high-level agentic control to quickly deploy
-          robots. I also post about what I'm learning every day on{" "}
-          <L to="https://x.com/praneethsamine">X</L>!
+          robots. I love to chat about new ideas. <a href="mailto:pi34@gatech.edu">Send me a message</a>!
         </p>
         <p>Previously, I:</p>
         <ul>
