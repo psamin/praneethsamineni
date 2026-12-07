@@ -35,7 +35,7 @@ export const projects: Project[] = [
     slug: "robotfpga",
     featured: true,
     title: "450M-parameter VLA on an FPGA",
-    tagline: "A robot brain streamed through a 4 GB board",
+    tagline: "A robot arm at 30 Hz, run entirely by an FPGA",
     summary: "SmolVLA, a 450M-parameter vision-language-action model, running entirely on an AMD Kria KR260 FPGA and controlling an SO-101 arm at 30 Hz, with no PC. The clip plays at 1x speed.",
     details:
       "We fine-tuned SmolVLA (450,046,176 parameters) on 15 of our own demonstrations of an SO-101 arm picking up a medicine bottle and placing it on a plate. The whole policy runs on the KR260: an int16 inference engine in the FPGA fabric at 250 MHz runs the model, and the board's four Arm Cortex-A53 cores handle the cameras, scheduling and the 30 Hz control loop. The weights, about 0.9 GB, live in the board's 4 GB of DDR4 and stream into the chip for every layer. Each 50-action chunk takes 0.752 s on the FPGA, and its actions stay within 0.0017 (normalized units) of the PyTorch FP32 model. I fine-tuned the policy and set up the robot; Athithan Elamaran built the FPGA engine and the on-board runtime.",
