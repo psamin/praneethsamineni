@@ -312,8 +312,8 @@ main {
 
 /* a slightly tilted print: the one crooked thing on the page */
 .portrait {
-  width: 150px;
-  height: 188px;
+  width: 124px;
+  height: 155px;
   object-fit: cover;
   object-position: 50% 30%;
   transform: rotate(-2.5deg);
@@ -331,12 +331,12 @@ main {
   font-family: var(--display);
   font-size: 22px;
   font-style: italic;
-  color: var(--accent);
+  color: var(--muted);
 }
 
 .intro-name {
   font-family: var(--display);
-  font-size: clamp(3.2rem, 9vw, 6rem);
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
   line-height: 0.92;
   letter-spacing: -0.015em;
 }
@@ -371,9 +371,9 @@ main {
 .bio {
   margin: 34px 0 0 calc(var(--label) + 32px);
   max-width: 62ch;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.7;
-  color: var(--muted);
+  color: color-mix(in srgb, var(--fg) 88%, var(--bg));
 }
 
 .bio p {
@@ -390,7 +390,7 @@ main {
 }
 
 .bio li::marker {
-  color: var(--accent);
+  color: color-mix(in srgb, var(--muted) 60%, transparent);
 }
 
 .bio strong {
@@ -398,17 +398,18 @@ main {
   font-weight: 600;
 }
 
+/* links: a dimmer shade of the text with a matching thin underline */
 .bio a {
-  color: var(--fg);
+  color: color-mix(in srgb, var(--muted) 80%, var(--bg));
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-color: color-mix(in srgb, var(--muted) 45%, var(--bg));
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition: color 0.15s ease;
 }
 
 .bio a:hover {
-  color: var(--accent);
+  color: var(--fg);
 }
 
 /* the line above the game */
@@ -1035,13 +1036,19 @@ footer {
   }
 
   .intro {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 26px;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 20px;
+  }
+
+  .portrait {
+    width: 92px;
+    height: 115px;
+    border-width: 4px;
   }
 
   .bio {
-    margin-left: 0;
-    font-size: 17px;
+    margin: 26px 0 0;
+    font-size: 15px;
   }
 
   /* equal padding so the text, not text plus mark, is centered */
