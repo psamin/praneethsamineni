@@ -126,7 +126,7 @@ function HomePage() {
             solve inference bottlenecks in VLAs and WAMs.
           </li>
           <li>
-            Worked as a Forward Deployed Engineer at <L to="https://wayco.ai/">Wayco AI</L> (YC W26), building voice AI
+            Worked as a Forward Deployed Engineer at Wayco AI (YC W26), building voice AI
             agents.
           </li>
           <li>
