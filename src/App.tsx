@@ -135,6 +135,7 @@ function HomePage() {
           </li>
           <li>
             Won multiple hackathons and software development competitions hosted by YC, TSA, and FBLA, including{" "}
+            <strong>2nd place at a YC hackathon</strong> with <L to="https://github.com/psamin/cortex">Cortex</L> and{" "}
             <strong>2nd place internationally at TSA Software Development</strong>.
           </li>
         </ul>
