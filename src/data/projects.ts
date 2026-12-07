@@ -32,6 +32,26 @@ const gh = (repo: string) => `https://github.com/psamin/${repo}`;
 
 export const projects: Project[] = [
   {
+    slug: "robotfpga",
+    featured: true,
+    title: "450M-parameter VLA on an FPGA",
+    tagline: "A robot brain streamed through a 4 GB board",
+    status: "In progress",
+    summary: "SmolVLA, a 450M-parameter vision-language-action model, picking up a medicine bottle with a real robot arm while running on an AMD Kria KR260 FPGA at full precision. The clip plays at 1x speed.",
+    details:
+      "We fine-tuned SmolVLA (450,046,176 parameters) on 15 of our own demonstrations of an SO-101 arm picking up a medicine bottle and placing it on a plate. In BF16 the model is about 0.9 GB, while the KR260 has 4 GB of DDR4 and only about 2.9 MB of on-chip RAM, so the weights can never live on the chip: they stream in from DDR every time a layer runs. All 302 linear layers run in our FPGA matrix engine, and the ARM cores handle everything nonlinear (softmax, norms, activations, RoPE). No quantization beyond the model's own BF16 weights: all math is FP32, and the engine matches PyTorch FP32 to about 0.01° of joint angle on average. I own the policy, data and robot side; teammates built the FPGA engine.",
+    points: [
+      "Kernel: weights stream over all four 128-bit DDR ports at once into ping-pong tiles, so the next block loads while the current one computes",
+      "32 tokens stay on chip, so each weight read from DDR is used 32 times; 8 interleaved partial sums hide the FP32 adder latency so the loop finishes one step per clock",
+      "Chip limits: 1,248 DSP slices and 19.2 GB/s peak DDR bandwidth; a wider core needed 118,727 LUTs of the 117,120 the chip has",
+      "The policy calls the engine directly through XRT (no socket), on Ubuntu 22.04 with PYNQ",
+      "Next: an int16 engine (1,024 MACs per clock) with attention, softmax, RoPE, norm and GELU/SiLU kernels on the FPGA, run from a 2,701-command list per action chunk; bit-identical to the reference in C simulation",
+    ],
+    when: "Dec 2026",
+    repo: gh("robotfpga"),
+    image: { src: img("robotfpga.webp"), alt: "An AMD Kria KR260 FPGA board on a desk next to an SO-101 robot arm that picks up a medicine bottle and places it on a paper plate" },
+  },
+  {
     slug: "pingpong",
     featured: true,
     title: "Ping pong robot arm",
@@ -101,22 +121,6 @@ export const projects: Project[] = [
       alt: "Instinct demo video thumbnail",
       href: "https://youtu.be/ppUjg5_QX-s",
     },
-  },
-  {
-    slug: "robotfpga",
-    featured: true,
-    title: "Custom-built VLA and GPU",
-    tagline: "Controlling our own robotic arm with a GPU on an FPGA",
-    status: "In progress",
-    summary: "A vision-language-action model for a robot arm, running on our own GPU: a custom int8 accelerator we're building on an AMD Kria FPGA.",
-    details:
-      "We're basically building our own GPU: a custom int8 accelerator on an AMD Kria FPGA, designed to run a VLA. Then we measure how much task success it keeps, and how much latency and power it saves, compared with an off-the-shelf GPU. I own the software side: a MuJoCo block-sorting scene with an SO-101 arm and language-specified tasks (“put the red cube in the left bin”), a scripted expert for demonstrations, training with behaviour cloning, DART and DAgger, and quantization-aware training that is bit-exact against an int8 reference. Teammates own the FPGA/HLS hardware.",
-    points: [
-      "Scripted expert: 100/100 on the eval task (95% CI 0.963–1.0)",
-      "Target: under 33 ms end-to-end inference on the FPGA",
-    ],
-    when: "Oct 2026",
-    repo: gh("robotfpga"),
   },
   {
     slug: "gpt",
