@@ -126,8 +126,8 @@ function HomePage() {
             Alexey Tumanov.
           </li>
           <li>
-            Merged 2,600 lines of code into <L to="https://github.com/NVIDIA/flashdreams">NVIDIA FlashDreams</L>, helping
-            solve inference bottlenecks in VLAs and WAMs.
+            Built a profiling API for <L to="https://github.com/NVIDIA/flashdreams">NVIDIA's world model inference library</L>,
+            helping solve inference bottlenecks in VLAs and WAMs.
           </li>
           <li>
             Worked as a Forward Deployed Engineer at Wayco AI (YC W26), building voice AI
