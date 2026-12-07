@@ -191,6 +191,19 @@ main {
   background: var(--accent);
 }
 
+/* socials: top right on computers, bottom of the menu on phones */
+.nav-socials {
+  justify-self: end;
+}
+
+.nav-socials .socials {
+  margin: 0;
+}
+
+.side-socials {
+  margin-top: auto;
+}
+
 .menu-button {
   display: none;
   justify-self: end;
@@ -1072,7 +1085,8 @@ footer {
     grid-template-columns: 1fr auto;
   }
 
-  .nav-links {
+  .nav-links,
+  .nav-socials {
     display: none;
   }
 

@@ -40,6 +40,9 @@ export default function App() {
           <nav className="nav-links" aria-label="Primary">
             <NavLinks page={page} />
           </nav>
+          <div className="nav-socials">
+            <SocialIcons />
+          </div>
           <button
             type="button"
             className="menu-button"
@@ -62,6 +65,9 @@ export default function App() {
           &times;
         </button>
         <NavLinks page={page} onPick={() => setMenuOpen(false)} />
+        <div className="side-socials">
+          <SocialIcons />
+        </div>
       </nav>
 
       <main id="main">
@@ -97,7 +103,6 @@ function HomePage() {
         <div>
           <p className="intro-hey">hi! I'm</p>
           <h1 className="intro-name">Praneeth Samineni</h1>
-          <SocialIcons />
         </div>
       </section>
 
