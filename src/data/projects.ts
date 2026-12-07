@@ -73,7 +73,7 @@ export const projects: Project[] = [
     featured: true,
     title: "NVIDIA FlashDreams: profiling API",
     tagline: "Merged into NVIDIA's world-model library",
-    summary: "A profiling API for NVIDIA's inference library for interactive video world models: NVTX ranges, per-stage timings, frame rates and input latency. Merged into NVIDIA/flashdreams.",
+    summary: "Profiling for NVIDIA's world-model inference library: finding the inference bottlenecks in world models and VLAs. 2,600 lines merged into NVIDIA/flashdreams.",
     details:
       "I added an IProfiler interface with backends for NVTX, CUDA events, frame rate and input latency that can be combined, NVTX ranges across the model, pipeline and UI, the four frame rates the design issue defines, input latency from an input to the first frame that shows it, and a flashdreams-profile command that wraps nsys. It was tested end to end on an H200 and an L40S. NVIDIA merged it into main: 22 commits, 27 files, +2,606 / −96 lines.",
     when: "Oct 2026",
