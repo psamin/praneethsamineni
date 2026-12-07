@@ -134,8 +134,7 @@ function HomePage() {
             middle schoolers across 3 states, and hosted a hackathon with 75+ participants.
           </li>
           <li>
-            Won multiple hackathons and software development competitions hosted by YC, TSA, and FBLA, including 2nd
-            place at a YC hackathon with Cortex and 2nd place internationally at TSA Software Development.
+            Won multiple hackathons and software development competitions hosted by YC, TSA, and FBLA.
           </li>
         </ul>
       </section>
