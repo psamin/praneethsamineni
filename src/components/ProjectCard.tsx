@@ -3,7 +3,7 @@ import type { Project } from "../data/projects";
 
 const ShakespeareSampler = lazy(() => import("./ShakespeareSampler"));
 
-/** Large card. Only the summary shows; the rest opens on "how it works". */
+/** Large card. Only the summary shows; the rest opens on "AI-generated explanation". */
 export function FeaturedProject({ p }: { p: Project }) {
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -23,7 +23,7 @@ export function FeaturedProject({ p }: { p: Project }) {
         ) : (
           <>
             <button type="button" className="more-toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-              {open ? "− less" : "+ how it works"}
+              {open ? "− less" : "+ AI-generated explanation"}
             </button>
             <div id={id} hidden={!open}>
               <Details p={p} open={open} inline={false} />
@@ -80,7 +80,7 @@ export function ProjectTile({ p }: { p: Project }) {
   );
 }
 
-/** Everything behind "how it works": status, write-up, numbers. */
+/** Everything behind "AI-generated explanation": status, write-up, numbers. */
 /** `inline`: render the Shakespeare sampler here (tiles); featured cards show it beside the text instead. */
 function Details({ p, open, inline = true }: { p: Project; open: boolean; inline?: boolean }) {
   return (

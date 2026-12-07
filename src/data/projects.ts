@@ -23,7 +23,7 @@ export type Project = {
   featured?: boolean;
   /** extra content rendered inside the card (e.g. the Shakespeare sampler) */
   extra?: "shakespeare";
-  /** no "how it works" section: show the summary and bullet points only */
+  /** no "AI-generated explanation" section: show the summary and bullet points only */
   noDetails?: boolean;
 };
 
