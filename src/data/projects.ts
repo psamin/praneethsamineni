@@ -181,15 +181,6 @@ export const projects: Project[] = [
     moreImages: [{ src: img("coding-for-a-change-zoom.webp"), alt: "A Coding for a Change online class with about twenty students on Zoom" }],
   },
   {
-    slug: "robot-policy",
-    title: "Tiny robot policy (this site)",
-    summary: "The ball-pushing robot at the top of this page: a 4.7k-parameter MLP trained by imitation, running in your browser.",
-    details:
-      "A 2D contact simulator written twice, in Python and TypeScript, and checked to agree within 1e-9. A scripted geometric expert generates the demonstrations. A tiny MLP is trained with behaviour cloning plus DART and DAgger, with no RL. The forward pass is hand-written TypeScript, so there's no ML runtime.",
-    when: "Oct 2026",
-    repo: gh("praneethsamineni"),
-  },
-  {
     slug: "tamil-lens",
     title: "Tamil Lens",
     summary: "Photograph an object and learn its Tamil word: Gemini Vision plus flashcards, quizzes and streaks.",

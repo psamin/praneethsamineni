@@ -136,6 +136,9 @@ export default function PolicyExplainer({ back }: { back: ReactNode }) {
           <b>{(meta.weight_bytes / 1024).toFixed(1)} KB</b>, and runs entirely in the browser with TypeScript. No GPU,
           server, or ML framework is required.
         </p>
+        <p className="links">
+          <a href="https://github.com/psamin/praneethsamineni" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </p>
       </section>
     </article>
   );
