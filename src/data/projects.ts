@@ -69,6 +69,17 @@ export const projects: Project[] = [
     image: { src: img("pingpong.webp"), alt: "An SO-101 robot arm holding a table tennis paddle while a hand drops a ping pong ball above it" },
   },
   {
+    slug: "flashdreams",
+    featured: true,
+    title: "NVIDIA FlashDreams: profiling API",
+    tagline: "Merged into NVIDIA's world-model library",
+    summary: "A profiling API for NVIDIA's inference library for interactive video world models: NVTX ranges, per-stage timings, frame rates and input latency. Merged into NVIDIA/flashdreams.",
+    details:
+      "I added an IProfiler interface with backends for NVTX, CUDA events, frame rate and input latency that can be combined, NVTX ranges across the model, pipeline and UI, the four frame rates the design issue defines, input latency from an input to the first frame that shows it, and a flashdreams-profile command that wraps nsys. It was tested end to end on an H200 and an L40S. NVIDIA merged it into main: 22 commits, 27 files, +2,606 / −96 lines.",
+    when: "Oct 2026",
+    repo: "https://github.com/NVIDIA/flashdreams/pull/634",
+  },
+  {
     slug: "pam",
     featured: true,
     title: "Pam",
@@ -177,16 +188,6 @@ export const projects: Project[] = [
       "A 2D contact simulator written twice, in Python and TypeScript, and checked to agree within 1e-9. A scripted geometric expert generates the demonstrations. A tiny MLP is trained with behaviour cloning plus DART and DAgger, with no RL. The forward pass is hand-written TypeScript, so there's no ML runtime.",
     when: "Oct 2026",
     repo: gh("praneethsamineni"),
-  },
-  {
-    slug: "flashdreams",
-    title: "NVIDIA FlashDreams: profiling API",
-    status: "PR in progress",
-    summary: "Adding NVTX profiling and a stage-timing API to NVIDIA's inference library for interactive video world models.",
-    details:
-      "I'm adding NVTX ranges, a flashdreams-profile command, an IProfiler interface for per-stage metrics, stage timings stored on the pipeline cache, and frame-rate reporting. That last part includes a fix for an overstated frame rate. The work is on my fork and not yet merged upstream.",
-    when: "Sep 2026",
-    repo: "https://github.com/psamin/flashdreams/tree/nvtx-profiling",
   },
   {
     slug: "tamil-lens",
