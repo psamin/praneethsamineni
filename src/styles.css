@@ -20,8 +20,10 @@
   --amber: #ffb627;
   --grid: #13201a;
 
+  --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --pixel: "Silkscreen", ui-monospace, monospace;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --pixel: "Silkscreen", "IBM Plex Mono", ui-monospace, monospace;
 
   --maxw: 1040px;
   --pad: 28px;
@@ -34,10 +36,11 @@
   --marker: color-mix(in srgb, var(--muted) 60%, transparent);
 
   /* type scale, shared by every page */
-  --small: 14px;
   --text: 16px;
-  --heading: 20px;
-  --title: 28px;
+  --title: clamp(2.4rem, 6vw, 3.4rem);
+  --heading: 26px;
+  --heading-sm: 22px;
+  --aside: 18px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -158,7 +161,9 @@ main {
 
 .brand {
   justify-self: start;
-  font-size: var(--text);
+  font-family: var(--display);
+  font-size: 22px;
+  font-style: italic;
   white-space: nowrap;
 }
 
@@ -166,7 +171,7 @@ main {
   display: flex;
   justify-content: center;
   gap: 34px;
-  font-size: var(--small);
+  font-size: 14px;
 }
 
 .nav-links a {
@@ -264,12 +269,13 @@ main {
 }
 
 .side-menu a {
-  color: var(--muted);
-  font-size: var(--title);
+  font-family: var(--display);
+  font-size: 28px;
   line-height: 1.1;
 }
 
 .side-menu a[aria-current="page"] {
+  font-style: italic;
   color: var(--fg);
 }
 
@@ -314,8 +320,10 @@ main {
 }
 
 .page-title {
+  font-family: var(--display);
   font-size: var(--title);
-  line-height: 1.2;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
 }
 
 /* --------------------------------------------------------------- home intro */
@@ -324,7 +332,7 @@ main {
   display: grid;
   grid-template-columns: var(--label) minmax(0, 1fr);
   column-gap: 32px;
-  align-items: center;
+  align-items: end;
 }
 
 /* a slightly tilted print: the one crooked thing on the page */
@@ -344,12 +352,18 @@ main {
 }
 
 .intro-hey {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-size: 22px;
+  font-style: italic;
   color: var(--accent);
 }
 
 .intro-name {
-  font-size: var(--title);
-  line-height: 1.2;
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
 }
 
 .socials {
@@ -424,7 +438,9 @@ main {
 /* the line above the game */
 .demo-title {
   margin: 0 0 14px;
+  font-family: var(--display);
   font-size: var(--heading);
+  font-style: italic;
   line-height: 1.2;
 }
 
@@ -541,7 +557,9 @@ main {
 }
 
 .demo-link a {
-  font-size: var(--text);
+  font-family: var(--display);
+  font-size: var(--aside);
+  font-style: italic;
   background-image: linear-gradient(var(--link-line), var(--link-line));
   background-size: 0% 1px;
   background-position: 0 100%;
@@ -588,14 +606,15 @@ a:hover .arrow {
 
 .feature .row-title,
 .tile-title {
+  font-family: var(--display);
   font-size: var(--heading);
-  line-height: 1.3;
+  line-height: 1.1;
 }
 
 .feature-meta,
 .tile-when {
   margin: 6px 0 0;
-  font-size: var(--small);
+  font: 12px/1.6 var(--mono);
   color: var(--muted);
 }
 
@@ -654,7 +673,7 @@ a:hover .arrow {
   flex-wrap: wrap;
   gap: 18px;
   margin: 14px 0 0;
-  font-size: var(--small);
+  font-size: 14px;
 }
 
 .links a {
@@ -668,6 +687,7 @@ a:hover .arrow {
 
 .private {
   color: var(--muted);
+  font-style: italic;
 }
 
 .more-toggle {
@@ -676,7 +696,9 @@ a:hover .arrow {
   border: 0;
   background: none;
   color: var(--fg);
-  font-size: var(--text);
+  font-family: var(--display);
+  font-size: var(--aside);
+  font-style: italic;
   cursor: pointer;
 }
 
@@ -708,7 +730,7 @@ a:hover .arrow {
 
 .status {
   margin-left: 10px;
-  font-size: var(--small);
+  font: italic 16px/1 var(--display);
   color: var(--muted);
 }
 
@@ -759,7 +781,7 @@ a:hover .arrow {
 
 .tile-title {
   order: 1;
-  font-size: var(--heading);
+  font-size: var(--heading-sm);
   text-decoration: underline wavy transparent;
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
@@ -784,7 +806,7 @@ a:hover .arrow {
   top: 2px;
   right: 0;
   color: var(--muted);
-  font-size: var(--heading);
+  font-size: 22px;
 }
 
 /* ---- shakespeare sampler */
@@ -818,7 +840,7 @@ a:hover .arrow {
   justify-content: space-between;
   gap: 8px;
   padding: 8px 0;
-  font-size: var(--small);
+  font: 12px/1.6 var(--mono);
   color: var(--muted);
 }
 
@@ -836,7 +858,7 @@ a:hover .arrow {
   margin: 0;
   overflow-y: auto;
   padding: 12px 0;
-  line-height: 1.6;
+  font: italic 18px/1.5 var(--display);
   white-space: pre-wrap;
 }
 
@@ -853,7 +875,9 @@ a:hover .arrow {
 
 .explainer h2 {
   margin-bottom: 6px;
+  font-family: var(--display);
   font-size: var(--heading);
+  font-style: italic;
 }
 
 .explainer .term {
@@ -899,7 +923,9 @@ a:hover .arrow {
 .back-link {
   display: inline-block;
   margin-bottom: 28px;
-  font-size: var(--text);
+  font-family: var(--display);
+  font-size: var(--aside);
+  font-style: italic;
   color: var(--muted);
 }
 
@@ -915,7 +941,9 @@ a:hover .arrow {
 
 .soon-word {
   margin: 0;
+  font-family: var(--display);
   font-size: var(--title);
+  font-style: italic;
   line-height: 1;
 }
 
@@ -950,7 +978,8 @@ a:hover .arrow {
   position: absolute;
   left: 0;
   top: -0.2em;
-  font-size: 40px;
+  font-family: var(--display);
+  font-size: 64px;
   line-height: 1;
   color: var(--accent);
 }
@@ -961,7 +990,8 @@ a:hover .arrow {
 
 .quote p {
   margin: 0;
-  font-size: var(--heading);
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 3.2vw, 1.6rem);
   line-height: 1.2;
   color: color-mix(in srgb, var(--fg) 88%, var(--bg));
 }
@@ -969,6 +999,7 @@ a:hover .arrow {
 /* with room to spare, each quote runs on one line (both match) */
 @media (min-width: 1000px) {
   .quote p {
+    font-size: 1.6rem;
     white-space: nowrap;
   }
 
@@ -980,8 +1011,7 @@ a:hover .arrow {
 .quote cite {
   display: block;
   margin-top: 8px;
-  font-size: var(--small);
-  font-style: normal;
+  font: normal 13px/1.5 var(--mono);
   color: var(--muted);
 }
 
@@ -997,7 +1027,7 @@ footer {
 }
 
 .footer-inner {
-  font-size: var(--small);
+  font: 13px/1.5 var(--mono);
   color: var(--muted);
 }
 
@@ -1046,7 +1076,7 @@ footer {
 
   .quote::before {
     left: -4px;
-    font-size: 32px;
+    font-size: 50px;
   }
 }
 
