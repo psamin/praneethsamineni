@@ -81,6 +81,22 @@ export const projects: Project[] = [
     image: { src: img("flashdreams-pr.webp"), alt: "NVIDIA/flashdreams pull request #634, merged into main: 22 commits, 27 files, +2,606 / −96 lines" },
   },
   {
+    slug: "cortex",
+    featured: true,
+    title: "Cortex",
+    tagline: "A robot-dev agent that trains its own robot",
+    summary: "A closed-loop robot-dev agent, like Cléo: any AI agent can train a robot policy, measure where it fails and fix it on its own with RL. 2nd place at a YC hackathon.",
+    details:
+      "Cortex turns each step of robot learning into an MCP tool, so an agent runs the whole loop itself. It describes the task in plain language, Cortex builds the scene in MuJoCo, the agent collects demonstrations through validated tools, an ACT policy trains on a GPU cluster, and seeded evaluations report success with confidence intervals. Then the agent finds the policy's weakest condition and runs RL sandboxes on it: the cross-entropy method tunes the pick-and-place skill, the tuned skill records fresh demonstrations, and the policy retrains. A human approves only GPU spending and anything that moves real hardware. Built on LeRobot, MuJoCo and the SO-101 arm, in simulation.",
+    points: [
+      "RL at scale: 50 rollouts per iteration on 32 CPU cores took success from 48% to 86% in 6 iterations, with 64 s of RL compute",
+      "Agents never send motor commands: IK executes every move and the simulator decides success",
+    ],
+    when: "Oct 2026 · YC hackathon",
+    repo: "https://github.com/psamin/cortex",
+    image: { src: img("cortex-rl.webp"), alt: "Cortex's RL sandbox: a grid of 50 simulated SO-101 arms placing red cubes in green boxes, with success rate rising each iteration" },
+  },
+  {
     slug: "pam",
     featured: true,
     title: "Pam",
