@@ -56,7 +56,7 @@ export const projects: Project[] = [
     featured: true,
     title: "Ping pong robot arm",
     tagline: "RL ball bouncing on a real arm",
-    summary: "An SO-101 robot arm that bounces a ping pong ball on a paddle, using a reinforcement learning policy trained only in simulation.",
+    summary: "An SO-101 robot arm that bounces a ping pong ball on a paddle, using my own PPO implementation in PyTorch, trained only in simulation.",
     details:
       "A PPO policy learns to bounce the ball in a physics simulation, running 16,384 copies of the arm at once with randomised physics so it carries over to the real arm with no real-world training. On the real arm, an overhead webcam finds the orange ball by its colour and judges its height from its size in the image, and the policy moves the paddle 50 times a second. The clip is the first run that worked. The main limits are the arm's slow hobby servos and the 30 fps webcam, which sees a fast ball as only a few blurry frames.",
     points: [
