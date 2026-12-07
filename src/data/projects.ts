@@ -78,6 +78,7 @@ export const projects: Project[] = [
       "I added an IProfiler interface with backends for NVTX, CUDA events, frame rate and input latency that can be combined, NVTX ranges across the model, pipeline and UI, the four frame rates the design issue defines, input latency from an input to the first frame that shows it, and a flashdreams-profile command that wraps nsys. It was tested end to end on an H200 and an L40S. NVIDIA merged it into main: 22 commits, 27 files, +2,606 / −96 lines.",
     when: "Oct 2026",
     repo: "https://github.com/NVIDIA/flashdreams/pull/634",
+    image: { src: img("flashdreams-pr.webp"), alt: "NVIDIA/flashdreams pull request #634, merged into main: 22 commits, 27 files, +2,606 / −96 lines" },
   },
   {
     slug: "pam",
