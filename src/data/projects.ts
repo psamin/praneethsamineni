@@ -85,7 +85,7 @@ export const projects: Project[] = [
     featured: true,
     title: "Cortex",
     tagline: "A closed-loop robot-dev agent that fixes itself with RL",
-    summary: "A closed-loop robot-dev agent, like Cléo: it trains a robot policy, measures where it fails, then goes back and fixes those failures with RL and retrains, all on its own. 2nd place at a YC hackathon.",
+    summary: "A closed-loop robot-dev agent: it trains a robot policy, measures where it fails, then goes back and fixes those failures with RL and retrains, all on its own. 2nd place at a YC hackathon.",
     details:
       "Cortex turns each step of robot learning into an MCP tool, so an agent runs the whole loop itself. It describes the task in plain language, Cortex builds the scene in MuJoCo, the agent collects demonstrations through validated tools, an ACT policy trains on a GPU cluster, and seeded evaluations report success with confidence intervals. Then the agent finds the policy's weakest condition and runs RL sandboxes on it: the cross-entropy method tunes the pick-and-place skill, the tuned skill records fresh demonstrations, and the policy retrains. A human approves only GPU spending and anything that moves real hardware. Built on LeRobot, MuJoCo and the SO-101 arm, in simulation.",
     points: [
