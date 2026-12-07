@@ -134,7 +134,8 @@ function HomePage() {
             middle schoolers across 3 states, and hosted a hackathon with 75+ participants.
           </li>
           <li>
-            Won multiple hackathons and software development competitions hosted by YC, TSA, and FBLA.
+            Won multiple hackathons and software development competitions hosted by YC, TSA, and FBLA, including{" "}
+            <strong>2nd place internationally at TSA Software Development</strong>.
           </li>
         </ul>
       </section>
