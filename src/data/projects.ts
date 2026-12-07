@@ -84,8 +84,8 @@ export const projects: Project[] = [
     slug: "pam",
     featured: true,
     title: "Pam",
-    tagline: "AI robot caregiver",
-    summary: "An AI robot caregiver for older people: it remembers where you put things, and a robot arm brings them to you.",
+    tagline: "AI robot caregiver controlled by voice",
+    summary: "An AI robot caregiver for older people, controlled by voice: it remembers where you put things, and a robot arm brings them to you.",
     details:
       "A phone camera streams frames into a perception pipeline. YOLOE open-vocabulary detection and BoT-SORT tracking feed a “put-down gate” that fires when an object comes to rest, and Claude then describes where the object landed and logs it to memory. A voice agent (Deepgram STT/TTS over one WebSocket, with Claude tool calls) answers questions like “where are my pills?” It also handles medication doses and reminders, Google Calendar, face recognition and a caregiver dashboard. A 5-motor arm runs an ACT imitation policy: it grabs the bottle, turns, says “Here are your pills,” drops them in your hand and returns home.",
     points: [
