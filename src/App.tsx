@@ -134,9 +134,8 @@ function HomePage() {
             middle schoolers across 3 states, and hosted a hackathon with 75+ participants.
           </li>
           <li>
-            Won multiple hackathons and software development competitions hosted by YC, TSA, and FBLA, including{" "}
-            <strong>2nd place at a YC hackathon</strong> with <L to="https://github.com/psamin/cortex">Cortex</L> and{" "}
-            <strong>2nd place internationally at TSA Software Development</strong>.
+            Won multiple hackathons and software development competitions hosted by YC, TSA, and FBLA, including 2nd
+            place at a YC hackathon with Cortex and 2nd place internationally at TSA Software Development.
           </li>
         </ul>
       </section>
