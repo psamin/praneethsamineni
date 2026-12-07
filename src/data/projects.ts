@@ -92,7 +92,7 @@ export const projects: Project[] = [
       "RL at scale: 50 rollouts per iteration on 32 CPU cores took success from 48% to 86% in 6 iterations, with 64 s of RL compute",
       "Agents never send motor commands: IK executes every move and the simulator decides success",
     ],
-    when: "Oct 2026 · YC hackathon",
+    when: "Oct 2026 · YC hackathon · 2nd place",
     repo: "https://github.com/psamin/cortex",
     image: { src: img("cortex-team.webp"), alt: "The Cortex team standing behind the Y Combinator sign" },
   },
@@ -179,7 +179,7 @@ export const projects: Project[] = [
     details:
       "A full-stack farm-management web app: CRUD for crops, finances, soil data, reminders and field plots on Google Maps, with JWT and Google OAuth. Its leaf-analysis endpoint runs a TensorFlow/Keras CNN trained on PlantVillage, and the prediction feeds an AI-generated health report (PDF). There's also an AI chatbot.",
     points: ["2nd place internationally, TSA Software Development", "CNN accuracy 86% after tuning"],
-    when: "Jun 2025 · TSA",
+    when: "Jun 2025 · TSA · 2nd place internationally",
     repo: gh("crop2.0"),
   },
   {
