@@ -611,12 +611,11 @@ a:hover .arrow {
   background: var(--rule);
 }
 
+/* Images keep their own shape at any width: clips, screenshots and diagrams are never cropped. */
 .feature-image img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
 }
 
 .feature-image img + img {
