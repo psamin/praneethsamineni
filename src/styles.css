@@ -29,6 +29,11 @@
   --pad: 28px;
   --label: 168px;
   color-scheme: light;
+
+  /* links: a dimmer shade of the text with a matching thin underline; orange is kept for a few small accents */
+  --link: color-mix(in srgb, var(--muted) 80%, var(--bg));
+  --link-line: color-mix(in srgb, var(--muted) 45%, var(--bg));
+  --marker: color-mix(in srgb, var(--muted) 60%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -251,7 +256,7 @@ main {
 
 .side-menu a[aria-current="page"] {
   font-style: italic;
-  color: var(--accent);
+  color: var(--fg);
 }
 
 .side-close {
@@ -331,7 +336,7 @@ main {
   font-family: var(--display);
   font-size: 22px;
   font-style: italic;
-  color: var(--muted);
+  color: var(--accent);
 }
 
 .intro-name {
@@ -356,7 +361,7 @@ main {
 }
 
 .socials a:hover {
-  color: var(--accent);
+  color: var(--fg);
   transform: translateY(-2px) rotate(-6deg);
 }
 
@@ -390,7 +395,7 @@ main {
 }
 
 .bio li::marker {
-  color: color-mix(in srgb, var(--muted) 60%, transparent);
+  color: var(--marker);
 }
 
 .bio strong {
@@ -398,11 +403,10 @@ main {
   font-weight: 600;
 }
 
-/* links: a dimmer shade of the text with a matching thin underline */
 .bio a {
-  color: color-mix(in srgb, var(--muted) 80%, var(--bg));
+  color: var(--link);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--muted) 45%, var(--bg));
+  text-decoration-color: var(--link-line);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition: color 0.15s ease;
@@ -537,7 +541,7 @@ main {
   font-family: var(--display);
   font-size: 20px;
   font-style: italic;
-  background-image: linear-gradient(var(--accent), var(--accent));
+  background-image: linear-gradient(var(--link-line), var(--link-line));
   background-size: 0% 1px;
   background-position: 0 100%;
   background-repeat: no-repeat;
@@ -548,13 +552,8 @@ main {
   background-size: 100% 1px;
 }
 
-.demo-policy {
-  color: var(--accent);
-}
-
 .arrow {
   display: inline-block;
-  color: var(--accent);
   font-family: var(--sans);
   font-style: normal;
   transition: transform 0.2s ease;
@@ -659,11 +658,12 @@ a:hover .arrow {
 }
 
 .links a {
-  border-bottom: 1px solid var(--accent);
+  color: var(--link);
+  border-bottom: 1px solid var(--link-line);
 }
 
 .links a:hover {
-  color: var(--accent);
+  color: var(--fg);
 }
 
 .private {
@@ -684,7 +684,7 @@ a:hover .arrow {
 }
 
 .more-toggle:hover {
-  color: var(--accent);
+  color: var(--muted);
 }
 
 .details {
@@ -704,7 +704,7 @@ a:hover .arrow {
 }
 
 .points li::marker {
-  color: var(--accent);
+  color: var(--marker);
 }
 
 
@@ -712,7 +712,7 @@ a:hover .arrow {
 .status {
   margin-left: 10px;
   font: italic 16px/1 var(--display);
-  color: var(--accent);
+  color: var(--muted);
 }
 
 .status-inline {
@@ -770,7 +770,7 @@ a:hover .arrow {
 }
 
 .tile:hover .tile-title {
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--link-line);
 }
 
 .tile-when {
@@ -787,7 +787,7 @@ a:hover .arrow {
   position: absolute;
   top: 2px;
   right: 0;
-  color: var(--accent);
+  color: var(--muted);
   font-size: 22px;
 }
 
@@ -830,7 +830,7 @@ a:hover .arrow {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--accent);
+  color: var(--link);
   font: inherit;
   cursor: pointer;
 }
@@ -864,7 +864,7 @@ a:hover .arrow {
 
 .explainer .term {
   font-weight: 600;
-  color: var(--accent);
+  color: var(--fg);
 }
 
 .explainer p {
@@ -913,7 +913,7 @@ a:hover .arrow {
 }
 
 .back-link:hover {
-  color: var(--accent);
+  color: var(--fg);
 }
 
 /* --------------------------------------------------------------- blog */
@@ -951,8 +951,8 @@ a:hover .arrow {
 .quote {
   position: relative;
   width: fit-content;
-  margin: 72px auto 0;
-  padding-left: 56px;
+  margin: 56px auto 0;
+  padding-left: 44px;
 }
 
 /* hanging quote mark in the margin */
@@ -962,7 +962,7 @@ a:hover .arrow {
   left: 0;
   top: -0.2em;
   font-family: var(--display);
-  font-size: 90px;
+  font-size: 64px;
   line-height: 1;
   color: var(--accent);
 }
@@ -974,14 +974,15 @@ a:hover .arrow {
 .quote p {
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(1.6rem, 3.6vw, 2.3rem);
+  font-size: clamp(1.35rem, 3.2vw, 1.6rem);
   line-height: 1.2;
+  color: color-mix(in srgb, var(--fg) 88%, var(--bg));
 }
 
 /* with room to spare, each quote runs on one line (both match) */
 @media (min-width: 1000px) {
   .quote p {
-    font-size: 2rem;
+    font-size: 1.6rem;
     white-space: nowrap;
   }
 
@@ -1058,7 +1059,7 @@ footer {
 
   .quote::before {
     left: -4px;
-    font-size: 66px;
+    font-size: 50px;
   }
 }
 
