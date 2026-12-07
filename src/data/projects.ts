@@ -94,7 +94,8 @@ export const projects: Project[] = [
     ],
     when: "Oct 2026 · YC hackathon",
     repo: "https://github.com/psamin/cortex",
-    image: { src: img("cortex-rl.webp"), alt: "Cortex's RL sandbox: a grid of 50 simulated SO-101 arms placing red cubes in green boxes, with success rate rising each iteration" },
+    image: { src: img("cortex-team.webp"), alt: "The Cortex team standing behind the Y Combinator sign" },
+    moreImages: [{ src: img("cortex-rl.webp"), alt: "Cortex's RL sandbox: a grid of 50 simulated SO-101 arms placing red cubes in green boxes, with success rate rising each iteration" }],
   },
   {
     slug: "pam",
