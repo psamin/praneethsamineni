@@ -323,15 +323,14 @@ main {
 
 /* --------------------------------------------------------------- home intro */
 
+/* photo lines up with the text column */
 .intro {
-  display: grid;
-  grid-template-columns: var(--label) minmax(0, 1fr);
-  column-gap: 32px;
-  align-items: end;
+  margin-left: calc(var(--label) + 32px);
 }
 
 /* a slightly tilted print: the one crooked thing on the page */
 .portrait {
+  display: block;
   width: 124px;
   height: 155px;
   object-fit: cover;
@@ -1051,8 +1050,7 @@ footer {
   }
 
   .intro {
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 20px;
+    margin-left: 0;
   }
 
   .portrait {
