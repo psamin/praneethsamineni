@@ -38,9 +38,9 @@
 
   /* type scale, shared by every page */
   --text: 20px;
-  --title: var(--text);
-  --heading: var(--text);
-  --heading-sm: var(--text);
+  --heading: calc(var(--text) + 4px);
+  --title: var(--heading);
+  --heading-sm: var(--heading);
   --aside: var(--text);
 }
 
@@ -163,7 +163,7 @@ main {
 .brand {
   justify-self: start;
   font-family: var(--display);
-  font-size: var(--text);
+  font-size: var(--heading);
   white-space: nowrap;
 }
 
