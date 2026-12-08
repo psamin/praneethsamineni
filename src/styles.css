@@ -403,7 +403,7 @@ main {
 }
 
 .bio li::marker {
-  color: var(--marker);
+  color: var(--accent);
 }
 
 .bio strong {
