@@ -198,7 +198,7 @@ main {
   background: var(--accent);
 }
 
-/* socials: top right on computers, under the links in the phone menu, and in the footer */
+/* socials: top right on computers, under the links in the phone menu */
 .nav-socials {
   justify-self: end;
 }
@@ -1006,25 +1006,6 @@ a:hover .arrow {
 
 .quote cite::before {
   content: "— ";
-}
-
-/* --------------------------------------------------------------- footer */
-
-footer {
-  padding: 22px 0 36px;
-  border-top: 1px solid var(--rule);
-}
-
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font: var(--text)/1.5 var(--mono);
-  color: var(--muted);
-}
-
-.footer-inner .socials {
-  margin: 0;
 }
 
 /* --------------------------------------------------------------- responsive */
