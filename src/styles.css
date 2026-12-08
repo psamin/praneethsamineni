@@ -20,10 +20,11 @@
   --amber: #ffb627;
   --grid: #13201a;
 
-  --display: var(--sans);
-  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: var(--sans);
-  --pixel: var(--sans);
+  --font: "EB Garamond", Georgia, serif;
+  --display: var(--font);
+  --sans: var(--font);
+  --mono: var(--font);
+  --pixel: var(--font);
 
   --maxw: 1040px;
   --pad: 28px;
@@ -36,8 +37,8 @@
   --marker: color-mix(in srgb, var(--muted) 60%, transparent);
 
   /* type scale, shared by every page */
-  --text: 16px;
-  --title: 28px;
+  --text: 20px;
+  --title: var(--text);
   --heading: var(--text);
   --heading-sm: var(--text);
   --aside: var(--text);
@@ -349,20 +350,6 @@ main {
   transform: rotate(0.5deg) scale(1.02);
 }
 
-.intro-hey {
-  margin: 0 0 6px;
-  font-family: var(--display);
-  font-size: var(--text);
-  color: var(--accent);
-}
-
-.intro-name {
-  font-family: var(--display);
-  font-size: var(--title);
-  line-height: 0.92;
-  letter-spacing: -0.015em;
-}
-
 .socials {
   display: flex;
   gap: 18px;
@@ -388,7 +375,7 @@ main {
   fill: currentColor;
 }
 
-/* ---- short written intro under the name */
+/* ---- short written intro under the photo */
 
 .bio {
   margin: 34px 0 0 calc(var(--label) + 32px);
@@ -397,6 +384,11 @@ main {
   color: color-mix(in srgb, var(--fg) 88%, var(--bg));
 }
 
+.bio h1 {
+  font-size: inherit;
+}
+
+.bio h1,
 .bio p {
   margin: 0 0 16px;
 }
@@ -1040,7 +1032,7 @@ footer {
 @media (max-width: 760px) {
   :root {
     --label: 0px;
-    --text: 15px;
+    --text: 18px;
   }
 
   .intro {

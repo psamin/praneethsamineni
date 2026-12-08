@@ -100,13 +100,10 @@ function HomePage() {
     <>
       <section className="intro">
         <img className="portrait" src={img("praneeth.webp")} alt="Praneeth Samineni" width={136} height={136} />
-        <div>
-          <p className="intro-hey">Hi! I'm</p>
-          <h1 className="intro-name">Praneeth</h1>
-        </div>
       </section>
 
       <section className="bio">
+        <h1>Hi! I'm Praneeth</h1>
         <p>
           I'm a first-year Computer Science and Mathematics double major at Georgia Tech.
         </p>
