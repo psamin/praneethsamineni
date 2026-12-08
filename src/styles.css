@@ -346,7 +346,7 @@ main {
   margin-left: calc(var(--label) + 32px);
 }
 
-/* on arrival the text fades in and rises slightly; the photo stays put */
+/* on arrival a page's text fades in and rises slightly; the photo, images and the arcade stay put */
 @keyframes arrive {
   from {
     opacity: 0;
@@ -355,7 +355,14 @@ main {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .bio {
+  .bio,
+  .quote,
+  .projects-page > .page-title,
+  .demo-title,
+  .demo-link,
+  .feature-text,
+  #more,
+  .soon {
     animation: arrive 0.6s ease-out both;
   }
 }
