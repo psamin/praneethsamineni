@@ -34,7 +34,7 @@ export default function App() {
 
   return (
     <>
-      <RobotBackdrop />
+      {(page.path === "/" || page.path === "/blog") && <RobotBackdrop />}
       <a className="skip" href="#main">Skip to content</a>
 
       <header className="nav">

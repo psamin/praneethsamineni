@@ -26,7 +26,7 @@ function nextScene(): { scene: Scene; seed: number } {
   return { scene: { robot: [rx, ry], ball: [bx, by], goal: [gx, gy] }, seed };
 }
 
-function readTheme(el: HTMLElement) {
+export function readTheme(el: HTMLElement) {
   const cs = getComputedStyle(el);
   const v = (name: string, fallback: string) => cs.getPropertyValue(name).trim() || fallback;
   return {
@@ -262,7 +262,7 @@ export default function BallPushDemo() {
 
 // ------------------------------------------------------------------ drawing
 
-type Theme = ReturnType<typeof readTheme>;
+export type Theme = ReturnType<typeof readTheme>;
 
 type DrawState = {
   prev: Snap | null; cur: Snap | null; sim: Sim; trail: [number, number][];
@@ -341,7 +341,7 @@ function draw(ctx: CanvasRenderingContext2D, s: DrawState, alpha: number, now: n
   drawRobot(ctx, rx, ry, vx, vy, now, t, s.pointer);
 }
 
-function drawRobot(ctx: CanvasRenderingContext2D, x: number, y: number, vx: number, vy: number, now: number, t: Theme, look: Vec | null) {
+export function drawRobot(ctx: CanvasRenderingContext2D, x: number, y: number, vx: number, vy: number, now: number, t: Theme, look: Vec | null) {
   const R = C.ROBOT_RADIUS;
   const sp = Math.hypot(vx, vy);
   const k = Math.min(sp / C.MAX_ROBOT_SPEED, 1);
@@ -371,10 +371,11 @@ function drawRobot(ctx: CanvasRenderingContext2D, x: number, y: number, vx: numb
   ctx.fillStyle = "#121212";
   ctx.fill();
   ctx.strokeStyle = t.fg;
-  ctx.globalAlpha = 0.85;
+  const alpha = ctx.globalAlpha; // callers may draw it faint (the page backdrop)
+  ctx.globalAlpha = alpha * 0.85;
   ctx.lineWidth = 1.5;
   ctx.stroke();
-  ctx.globalAlpha = 1;
+  ctx.globalAlpha = alpha;
 
   // visor
   roundRect(ctx, -s * 0.72, -s * 0.42, s * 1.44, s * 0.84, 5);
