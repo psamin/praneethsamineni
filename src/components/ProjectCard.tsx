@@ -1,5 +1,6 @@
 import { lazy, Suspense, useId, useState } from "react";
 import type { Project } from "../data/projects";
+import Arrow from "./Arrow";
 
 const ShakespeareSampler = lazy(() => import("./ShakespeareSampler"));
 
@@ -105,12 +106,12 @@ function Links({ p }: { p: Project }) {
   return (
     <p className="links">
       {p.repo ? (
-        <a href={p.repo} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href={p.repo} target="_blank" rel="noopener noreferrer">GitHub<Arrow kind="out" /></a>
       ) : (
         <span className="private">Private repo</span>
       )}
       {p.links?.map((l) => (
-        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>
+        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label}<Arrow kind="out" /></a>
       ))}
     </p>
   );

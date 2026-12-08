@@ -38,9 +38,9 @@
 
   /* type scale, shared by every page */
   --text: 20px;
-  --heading: calc(var(--text) + 4px);
+  --heading: calc(var(--text) + 8px);
   --title: var(--heading);
-  --heading-sm: var(--heading);
+  --heading-sm: calc(var(--text) + 4px);
   --aside: var(--text);
 }
 
@@ -163,7 +163,7 @@ main {
 .brand {
   justify-self: start;
   font-family: var(--display);
-  font-size: var(--heading);
+  font-size: var(--heading-sm);
   white-space: nowrap;
 }
 
@@ -559,9 +559,15 @@ main {
 }
 
 .arrow {
-  display: inline-block;
-  font-family: var(--sans);
-  font-style: normal;
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.25em;
+  vertical-align: -0.08em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   transition: transform 0.2s ease;
 }
 
@@ -663,9 +669,11 @@ a:hover .arrow {
   font-size: var(--text);
 }
 
+/* underline the label only, not the arrow */
 .links a {
   color: var(--link);
-  border-bottom: 1px solid var(--link-line);
+  text-decoration: underline 1px var(--link-line);
+  text-underline-offset: 4px;
 }
 
 .links a:hover {
@@ -914,6 +922,14 @@ a:hover .arrow {
 
 .back-link:hover {
   color: var(--fg);
+}
+
+.back-link .arrow {
+  margin: 0 0.25em 0 0;
+}
+
+.back-link:hover .arrow {
+  transform: translateX(-5px);
 }
 
 /* --------------------------------------------------------------- blog */

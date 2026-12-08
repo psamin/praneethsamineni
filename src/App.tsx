@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { FeaturedProject, ProjectTile } from "./components/ProjectCard";
 import { featured, projects } from "./data/projects";
+import Arrow from "./components/Arrow";
 import PolicyExplainer from "./components/PolicyExplainer";
 import SocialIcons from "./components/SocialIcons";
 import { href, navigate, usePath } from "./router";
@@ -158,7 +159,7 @@ function ProjectsPage() {
               <a href={href("/policy")} onClick={navigate}>
                 {thisPolicy.caption.lead}
                 <span className="demo-policy">{thisPolicy.caption.highlight}</span>
-                {thisPolicy.caption.rest} · see how it works <span className="arrow" aria-hidden="true">→</span>
+                {thisPolicy.caption.rest} · see how it works<Arrow kind="next" />
               </a>
             </p>
           </section>
@@ -194,7 +195,7 @@ function PolicyPage() {
   return (
     <PolicyExplainer
       back={
-        <a className="back-link" href={href("/projects")} onClick={navigate}>← Back</a>
+        <a className="back-link" href={href("/projects")} onClick={navigate}><Arrow kind="back" />Back</a>
       }
     />
   );

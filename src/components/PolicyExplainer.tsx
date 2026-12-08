@@ -2,6 +2,7 @@
 // (italics, sub/superscripts, fixed-size symbols): no math library, and
 // nothing stretches or overlaps.
 import type { ReactNode } from "react";
+import Arrow from "./Arrow";
 import C from "../robot/simConfig.json";
 import { policyMeta as meta, thisPolicy } from "../robot/policyInfo";
 
@@ -137,7 +138,7 @@ export default function PolicyExplainer({ back }: { back: ReactNode }) {
           server, or ML framework is required.
         </p>
         <p className="links">
-          <a href="https://github.com/psamin/praneethsamineni" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://github.com/psamin/praneethsamineni" target="_blank" rel="noopener noreferrer">GitHub<Arrow kind="out" /></a>
         </p>
       </section>
     </article>
