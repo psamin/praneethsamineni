@@ -101,7 +101,7 @@ function HomePage() {
       <section className="intro">
         <img className="portrait" src={img("praneeth.webp")} alt="Praneeth Samineni" width={136} height={136} />
         <div>
-          <p className="intro-hey">hi! I'm</p>
+          <p className="intro-hey">Hi! I'm</p>
           <h1 className="intro-name">Praneeth Samineni</h1>
         </div>
       </section>
