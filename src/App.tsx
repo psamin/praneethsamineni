@@ -75,7 +75,7 @@ export default function App() {
         <div className="wrap" id="top">
           <page.Component />
           <blockquote className="quote">
-            <p>What I cannot create, <br />I do not understand.&rdquo;</p>
+            <p>&ldquo;What I cannot create, <br />I do not understand.&rdquo;</p>
             <cite>Richard Feynman</cite>
           </blockquote>
         </div>

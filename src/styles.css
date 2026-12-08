@@ -975,19 +975,6 @@ a:hover .arrow {
   position: relative;
   width: fit-content;
   margin: 56px auto 0;
-  padding-left: 1em;
-}
-
-/* hanging quote mark in the margin */
-.quote::before {
-  content: "\201C";
-  position: absolute;
-  left: 0;
-  top: 0;
-  font-family: var(--display);
-  font-size: var(--text);
-  line-height: 1.2;
-  color: var(--fg);
 }
 
 .quote + .quote {
@@ -1074,14 +1061,8 @@ footer {
     margin: 26px 0 0;
   }
 
-  /* equal padding so the text, not text plus mark, is centered */
   .quote {
     padding-inline: 38px;
-  }
-
-  .quote::before {
-    left: -4px;
-    font-size: var(--text);
   }
 }
 
