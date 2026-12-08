@@ -646,7 +646,7 @@ a:hover .arrow {
 }
 
 .feature-meta,
-.tile-when {
+.tile-event {
   margin: 6px 0 0;
   font: var(--text)/1.6 var(--mono);
   color: var(--muted);
@@ -827,7 +827,7 @@ a:hover .arrow {
   text-decoration-color: var(--link-line);
 }
 
-.tile-when {
+.tile-event {
   order: 2;
 }
 

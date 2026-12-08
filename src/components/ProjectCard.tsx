@@ -12,7 +12,7 @@ export function FeaturedProject({ p }: { p: Project }) {
     <article className={`feature${p.image || p.extra ? " has-image" : ""}`} id={p.slug}>
       <div className="feature-text">
         <h3 className="row-title">{p.title}</h3>
-        <p className="feature-meta">{p.when}</p>
+        {p.event && <p className="feature-meta">{p.event}</p>}
         <p className="row-body">{p.summary}</p>
         <Links p={p} />
         {p.noDetails ? (
@@ -68,7 +68,7 @@ export function ProjectTile({ p }: { p: Project }) {
   return (
     <article className={`tile${open ? " is-open" : ""}`} id={p.slug}>
       <button type="button" className="tile-head" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        <span className="tile-when">{p.when}</span>
+        {p.event && <span className="tile-event">{p.event}</span>}
         <span className="tile-title">{p.title}</span>
         <span className="tile-summary">{p.summary}</span>
         <span className="tile-plus" aria-hidden="true">{open ? "−" : "+"}</span>
