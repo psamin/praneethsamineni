@@ -346,7 +346,7 @@ main {
   margin-left: calc(var(--label) + 32px);
 }
 
-/* on arrival the photo, then the text, fade in and rise slightly */
+/* on arrival the text fades in and rises slightly; the photo stays put */
 @keyframes arrive {
   from {
     opacity: 0;
@@ -355,13 +355,8 @@ main {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .intro,
   .bio {
     animation: arrive 0.6s ease-out both;
-  }
-
-  .bio {
-    animation-delay: 0.1s;
   }
 }
 
