@@ -107,7 +107,7 @@ export default function RobotBackdrop() {
         const b = {
           x: 0, y: top + rand() * (bottom - top), v: SPEED[0] + rand() * (SPEED[1] - SPEED[0]),
           dir: rand() * Math.PI * 2, turn: 0.5 + rand() * 0.6, phase: rand() * 10,
-          side: i % 2 ? 1 : -1, top, bottom, a: 1, ctx: cv.getContext("2d")!,
+          side: i % 2 ? 1 : -1, top, bottom, a: still ? 1 : 0, ctx: cv.getContext("2d")!, // fade in on arrival
         };
         const [lo, hi] = area(b, w);
         b.x = lo + rand() * (hi - lo);
