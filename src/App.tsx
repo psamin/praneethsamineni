@@ -86,6 +86,7 @@ export default function App() {
       <footer>
         <div className="wrap footer-inner">
           <span>&copy; {new Date().getFullYear()} Praneeth Samineni</span>
+          <SocialIcons />
         </div>
       </footer>
     </>

@@ -198,7 +198,7 @@ main {
   background: var(--accent);
 }
 
-/* socials: top right on computers, bottom of the menu on phones */
+/* socials: top right on computers, under the links in the phone menu, and in the footer */
 .nav-socials {
   justify-self: end;
 }
@@ -1016,8 +1016,15 @@ footer {
 }
 
 .footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font: var(--text)/1.5 var(--mono);
   color: var(--muted);
+}
+
+.footer-inner .socials {
+  margin: 0;
 }
 
 /* --------------------------------------------------------------- responsive */
