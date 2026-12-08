@@ -381,7 +381,7 @@ main {
   margin: 34px 0 0 calc(var(--label) + 32px);
   max-width: 62ch;
   line-height: 1.7;
-  color: color-mix(in srgb, var(--fg) 88%, var(--bg));
+  color: var(--fg);
 }
 
 .bio h1 {
