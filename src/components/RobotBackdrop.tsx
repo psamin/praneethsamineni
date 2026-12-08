@@ -53,6 +53,24 @@ export function step(bots: Bot[], dt: number, t: number, w: number) {
   }
 }
 
+// Where a robot's eyes point (unit vector): they turn smoothly toward the target direction (dx, dy), and every few
+// seconds glance somewhere else for about half a second before coming back. t: seconds since start.
+export type Gaze = { x: number; y: number; ax: number; ay: number; until: number; next: number };
+export function gaze(g: Gaze, dx: number, dy: number, t: number, dt: number, rand: () => number) {
+  if (t >= g.next) {
+    const a = rand() * Math.PI * 2;
+    g.ax = Math.cos(a);
+    g.ay = Math.sin(a);
+    g.until = t + 0.4 + rand() * 0.5;
+    g.next = g.until + 2.5 + rand() * 4;
+  }
+  const d = Math.hypot(dx, dy) || 1;
+  const [tx, ty] = t < g.until ? [g.ax, g.ay] : [dx / d, dy / d];
+  const k = 1 - Math.exp(-dt * 8);
+  g.x += (tx - g.x) * k;
+  g.y += (ty - g.y) * k;
+}
+
 // Top and bottom of strip i of n on a page h tall
 const strip = (i: number, n: number, h: number) => {
   const s = (h - NAV) / n;
@@ -88,11 +106,13 @@ export default function RobotBackdrop() {
     const box = ref.current!;
     const dark = matchMedia("(prefers-color-scheme: dark)");
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mouse = matchMedia("(hover: hover) and (pointer: fine)"); // computers: eyes follow the cursor
     const lean = C.MAX_ROBOT_SPEED / SPEED[1]; // full antenna lean at top speed
     const dpr = window.devicePixelRatio || 1;
     let w = 0, h = 0, raf = 0, last = 0, t0 = 0;
     let theme = readTheme(document.documentElement);
-    let bots: (Bot & { ctx: CanvasRenderingContext2D })[] = [];
+    let bots: (Bot & { ctx: CanvasRenderingContext2D; g: Gaze })[] = [];
+    let cursor: [number, number] | null = null; // viewport coordinates
 
     // Place the robots once, from the page's first size
     const layout = () => {
@@ -108,6 +128,7 @@ export default function RobotBackdrop() {
           x: 0, y: top + rand() * (bottom - top), v: SPEED[0] + rand() * (SPEED[1] - SPEED[0]),
           dir: rand() * Math.PI * 2, turn: 0.5 + rand() * 0.6, phase: rand() * 10,
           side: i % 2 ? 1 : -1, top, bottom, a: still ? 1 : 0, ctx: cv.getContext("2d")!, // fade in on arrival
+          g: { x: 1, y: 0, ax: 1, ay: 0, until: 0, next: 1 + rand() * 4 },
         };
         const [lo, hi] = area(b, w);
         b.x = lo + rand() * (hi - lo);
@@ -126,7 +147,8 @@ export default function RobotBackdrop() {
         c.translate(BOX / 2, BOX / 2);
         c.scale(SIZE, SIZE);
         const vx = b.v * Math.cos(b.dir) * lean, vy = b.v * Math.sin(b.dir) * lean;
-        drawRobot(c, 0, 0, vx, vy, now + b.phase * 1000, theme, null);
+        const eyes = mouse.matches && !still ? ([b.g.x * 100, b.g.y * 100] as [number, number]) : null;
+        drawRobot(c, 0, 0, vx, vy, now + b.phase * 1000, theme, eyes);
       }
     };
 
@@ -134,7 +156,13 @@ export default function RobotBackdrop() {
       if (!t0) t0 = now;
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
-      step(bots, dt, (now - t0) / 1000, w);
+      const t = (now - t0) / 1000;
+      step(bots, dt, t, w);
+      const r = box.getBoundingClientRect();
+      for (const b of bots) {
+        const [dx, dy] = cursor ? [cursor[0] - r.left - b.x, cursor[1] - r.top - b.y] : [Math.cos(b.dir), Math.sin(b.dir)];
+        gaze(b.g, dx, dy, t, dt, Math.random);
+      }
       draw(now);
       raf = requestAnimationFrame(frame);
     };
@@ -164,15 +192,26 @@ export default function RobotBackdrop() {
       if (still) draw(performance.now());
     };
 
+    const onMove = (e: PointerEvent) => {
+      cursor = e.pointerType === "mouse" ? [e.clientX, e.clientY] : null;
+    };
+    const onLeave = () => {
+      cursor = null;
+    };
+
     const size = new ResizeObserver(fit);
     size.observe(box);
     dark.addEventListener("change", onTheme);
+    addEventListener("pointermove", onMove);
+    document.documentElement.addEventListener("mouseleave", onLeave);
     fit();
     if (!still) frame(performance.now());
     return () => {
       cancelAnimationFrame(raf);
       size.disconnect();
       dark.removeEventListener("change", onTheme);
+      removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("mouseleave", onLeave);
       box.replaceChildren();
     };
   }, []);

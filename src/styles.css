@@ -1049,6 +1049,37 @@ a:hover .arrow {
 
 /* --------------------------------------------------------------- responsive */
 
+/* computers: the Me page fits one screen. Type and spacing scale with the window height, down to a legible floor
+   (below it the page scrolls), and the photo moves to the top left of the text */
+@media (min-width: 761px) {
+  :root {
+    --text: clamp(14px, calc((100vh - 65px) / 46), 20px);
+  }
+
+  main {
+    padding: calc(var(--text) * 2.4) 0;
+  }
+
+  .intro {
+    float: left;
+    margin-left: 0;
+  }
+
+  .bio {
+    margin-top: 0;
+    max-width: 72ch;
+  }
+
+  .bio h1,
+  .bio p {
+    margin-bottom: 0.8em;
+  }
+
+  .quote {
+    margin-top: calc(var(--text) * 2.2);
+  }
+}
+
 @media (min-width: 760px) {
   .feature.has-image {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
