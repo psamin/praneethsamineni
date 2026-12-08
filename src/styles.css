@@ -953,13 +953,14 @@ a:hover .arrow {
   line-height: 1;
 }
 
+/* block underscore cursor, like an old terminal */
 .cursor {
   display: inline-block;
-  width: 0.08em;
-  height: 0.75em;
-  margin-left: 0.1em;
+  width: 0.5em;
+  height: 0.08em;
+  margin-left: 0.12em;
   background: var(--accent);
-  vertical-align: -0.04em;
+  vertical-align: 0;
   animation: blink 1.1s steps(1, end) infinite;
 }
 
