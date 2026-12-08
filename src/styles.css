@@ -417,11 +417,12 @@ main {
   text-decoration-color: var(--link-line);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 .bio a:hover {
   color: var(--fg);
+  text-decoration-color: var(--accent);
 }
 
 /* the line above the game */
@@ -555,6 +556,7 @@ main {
 }
 
 .demo-link a:hover {
+  background-image: linear-gradient(var(--accent), var(--accent));
   background-size: 100% 1px;
 }
 
@@ -573,6 +575,11 @@ main {
 
 a:hover .arrow {
   transform: translateX(5px);
+  stroke: var(--accent);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 /* --------------------------------------------------------------- projects page */
@@ -678,6 +685,7 @@ a:hover .arrow {
 
 .links a:hover {
   color: var(--fg);
+  text-decoration-color: var(--accent);
 }
 
 .private {
