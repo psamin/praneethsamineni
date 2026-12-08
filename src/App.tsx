@@ -78,7 +78,7 @@ export default function App() {
           <page.Component />
           {page.path !== "/projects" && (
             <blockquote className="quote">
-              <p>&ldquo; What I cannot create, <br />I do not understand.&rdquo;</p>
+              <p>&ldquo; What I cannot create, <br />I do not understand. &rdquo;</p>
               <cite>Richard Feynman</cite>
             </blockquote>
           )}
