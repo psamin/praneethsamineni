@@ -93,6 +93,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh; /* phones: the visible height, so short pages do not scroll */
 }
 
 /* drifting robots behind the page */
