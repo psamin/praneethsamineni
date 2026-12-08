@@ -3,6 +3,7 @@ import { FeaturedProject, ProjectTile } from "./components/ProjectCard";
 import { featured, projects } from "./data/projects";
 import Arrow from "./components/Arrow";
 import PolicyExplainer from "./components/PolicyExplainer";
+import RobotBackdrop from "./components/RobotBackdrop";
 import SocialIcons from "./components/SocialIcons";
 import { href, navigate, usePath } from "./router";
 import BallPushDemo from "./robot/BallPushDemo";
@@ -33,6 +34,7 @@ export default function App() {
 
   return (
     <>
+      <RobotBackdrop />
       <a className="skip" href="#main">Skip to content</a>
 
       <header className="nav">

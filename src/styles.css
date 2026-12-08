@@ -95,6 +95,16 @@ body {
   min-height: 100vh;
 }
 
+/* drifting robots behind the page */
+.robot-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 a {
   color: inherit;
   text-decoration: none;
