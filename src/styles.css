@@ -227,7 +227,7 @@ main {
 .menu-button span {
   display: block;
   height: 1.5px;
-  background: var(--fg);
+  background: var(--accent);
 }
 
 .side-backdrop {
